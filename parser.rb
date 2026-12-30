@@ -47,6 +47,11 @@ class Parser
 
   #
   def parse_line(text)
+    # HTMLで始まる行はそのまま出力する(レイアウト用マークアップ)
+    if /^\s*</.match(text)
+      close_all_block
+      return text
+    end
     parse_inline(text)
     if match = /^%(\w+)\s+(.*)$/.match(text)
       self[match[1]] = match[2]
